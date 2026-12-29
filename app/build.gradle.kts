@@ -1,21 +1,48 @@
+import java.io.FileInputStream
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.ksp)
 }
 
+// Anthropic API key: gitignored `.env` (ANTHROPIC_API_KEY=...) first, then local.properties `anthropicApiKey`.
+// Both files stay out of version control; the key is only baked into BuildConfig at build time.
+fun readKey(): String {
+    val env = rootProject.file(".env")
+    if (env.exists()) {
+        env.readLines().map { it.trim() }
+            .firstOrNull { it.startsWith("ANTHROPIC_API_KEY=") }
+            ?.substringAfter("=")?.trim()?.trim('"')
+            ?.takeIf { it.isNotEmpty() }?.let { return it }
+    }
+    val local = rootProject.file("local.properties")
+    if (local.exists()) {
+        val props = Properties().apply { FileInputStream(local).use { load(it) } }
+        return props.getProperty("anthropicApiKey", "")
+    }
+    return ""
+}
+// The placeholder from .env.example counts as "no key", so a copied-but-unedited file is caught.
+val keyPlaceholder = "YOUR_ANTHROPIC_API_KEY_HERE"
+val anthropicApiKey: String = readKey().takeIf { it != keyPlaceholder }.orEmpty()
+if (anthropicApiKey.isEmpty()) {
+    logger.warn("WARNING: no Anthropic API key found. Copy .env.example to .env and set ANTHROPIC_API_KEY. The app will build, but AI features will fail.")
+}
+
 android {
-    namespace = "com.arjun.kalyansarathi"
+    namespace = "com.example.kalyansarathi"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.arjun.kalyansarathi"
+        applicationId = "com.kalyansarathi.app"
         minSdk = 24
         targetSdk = 35
-        versionCode = 3
-        versionName = "1.0.0"
+        versionCode = 4
+        versionName = "2.0.0"
 
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField("String", "ANTHROPIC_API_KEY", "\"$anthropicApiKey\"")
     }
 
     buildTypes {
@@ -36,7 +63,14 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
+    bundle {
+        // The app has its own English/Hindi switch, so Play must deliver both languages to every phone.
+        language { enableSplit = false }
+    }
+    // The Robolectric tests read the real strings.
+    testOptions { unitTests.isIncludeAndroidResources = true }
     composeOptions {
         kotlinCompilerExtensionVersion = "1.5.4"
     }
@@ -55,18 +89,12 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
     
-    // Navigation
-    implementation(libs.androidx.navigation.compose)
-    
     // ViewModel
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     
     // Network dependencies
-    implementation(libs.retrofit)
-    implementation(libs.retrofit.gson)
     implementation(libs.gson)
     implementation(libs.okhttp)
-    implementation(libs.okhttp.logging)
     
     // Room database
     implementation(libs.androidx.room.runtime)
@@ -75,10 +103,6 @@ dependencies {
     
     // Testing dependencies
     testImplementation(libs.junit)
-    androidTestImplementation(libs.androidx.junit)
-    androidTestImplementation(libs.androidx.espresso.core)
-    androidTestImplementation(platform(libs.androidx.compose.bom))
-    androidTestImplementation(libs.androidx.compose.ui.test.junit4)
+    testImplementation(libs.robolectric)
     debugImplementation(libs.androidx.compose.ui.tooling)
-    debugImplementation(libs.androidx.compose.ui.test.manifest)
 }

@@ -1,0 +1,227 @@
+{
+  "schema_version": 2,
+  "about": "Yes/no follow-up questions the app may ask after the form. An entry with 'members' is a screening question: No answers No for every member, Yes or not sure asks the members one by one. Schemes in schemes.json refer to member ids in eligibility.required_conditions / required_no_conditions.",
+  "conditions": [
+    {
+      "id": "bpl_card",
+      "question_en": "Does your family have a BPL, Antyodaya (AAY) or priority-household (PHH) ration card, or is it on the BPL list?",
+      "question_hi": "क्या आपके परिवार के पास बीपीएल, अंत्योदय (AAY) या प्राथमिकता परिवार (PHH) राशन कार्ड है, या परिवार बीपीएल सूची में है?"
+    },
+    {
+      "id": "owns_pucca_house",
+      "question_en": "Does your family own a pucca (permanent) house?",
+      "question_hi": "क्या आपके परिवार के पास अपना पक्का मकान है?"
+    },
+    {
+      "id": "land_owner",
+      "question_en": "Does your family own agricultural land?",
+      "question_hi": "क्या आपके परिवार के पास खेती की ज़मीन है?"
+    },
+    {
+      "id": "income_tax_payer",
+      "question_en": "Does anyone in your family pay income tax?",
+      "question_hi": "क्या आपके परिवार में कोई आयकर (इनकम टैक्स) भरता है?"
+    },
+    {
+      "id": "runs_business",
+      "question_en": "Do you run your own business, or are you starting one?",
+      "question_hi": "क्या आप अपना कारोबार चलाते हैं या नया कारोबार शुरू कर रहे हैं?"
+    },
+    {
+      "id": "passed_10th",
+      "question_en": "Have you passed class 10 (matriculation / high school)?",
+      "question_hi": "क्या आपने 10वीं कक्षा (मैट्रिक / हाई स्कूल) पास की है?"
+    },
+    {
+      "id": "passed_12th",
+      "question_en": "Have you passed class 12 (intermediate)?",
+      "question_hi": "क्या आपने 12वीं कक्षा (इंटरमीडिएट) पास की है?"
+    },
+    {
+      "id": "about_you",
+      "question_en": "Does any of these apply to you: you have a disability, you are pregnant or breastfeeding, you have a daughter below 10 years, your (or your daughter's) wedding is planned soon, or you are an ex-serviceman (or their dependant)?",
+      "question_hi": "क्या इनमें से कोई बात आप पर लागू होती है: आप दिव्यांग हैं, आप गर्भवती हैं या स्तनपान करा रही हैं, आपकी 10 साल से छोटी बेटी है, जल्द ही आपकी (या आपकी बेटी की) शादी होने वाली है, या आप पूर्व सैनिक (या उनके आश्रित) हैं?",
+      "members": [
+        "disability",
+        "pregnant_or_lactating",
+        "has_girl_child",
+        "wedding_planned",
+        "ex_serviceman",
+        "woman_in_distress",
+        "science_degree"
+      ]
+    },
+    {
+      "id": "disability",
+      "question_en": "Do you have a disability (or a disability certificate)?",
+      "question_hi": "क्या आप दिव्यांग हैं (या दिव्यांग प्रमाणपत्र है)?",
+      "label_en": "you have a disability",
+      "label_hi": "आप दिव्यांग हैं"
+    },
+    {
+      "id": "widow",
+      "question_en": "Are you a widow?",
+      "question_hi": "क्या आप विधवा हैं?",
+      "ask": false,
+      "genders": [
+        "female"
+      ],
+      "age_min": 18,
+      "label_en": "you are a widow",
+      "label_hi": "आप विधवा हैं"
+    },
+    {
+      "id": "pregnant_or_lactating",
+      "question_en": "Are you pregnant or breastfeeding?",
+      "question_hi": "क्या आप गर्भवती हैं या स्तनपान करा रही हैं?",
+      "genders": [
+        "female"
+      ],
+      "age_min": 15,
+      "age_max": 50,
+      "label_en": "you are pregnant or breastfeeding",
+      "label_hi": "आप गर्भवती हैं या स्तनपान करा रही हैं"
+    },
+    {
+      "id": "ex_serviceman",
+      "question_en": "Are you an ex-serviceman or their dependant?",
+      "question_hi": "क्या आप पूर्व सैनिक या उनके आश्रित हैं?",
+      "label_en": "you are an ex-serviceman (or their dependant)",
+      "label_hi": "आप पूर्व सैनिक (या उनके आश्रित) हैं"
+    },
+    {
+      "id": "has_girl_child",
+      "question_en": "Do you have a daughter below 10 years?",
+      "question_hi": "क्या आपकी 10 साल से छोटी बेटी है?",
+      "age_min": 16,
+      "label_en": "you have a daughter below 10 years",
+      "label_hi": "आपकी 10 साल से छोटी बेटी है"
+    },
+    {
+      "id": "wedding_planned",
+      "question_en": "Is your wedding, or your daughter's wedding, planned soon?",
+      "question_hi": "क्या जल्द ही आपकी या आपकी बेटी की शादी होने वाली है?",
+      "age_min": 18,
+      "label_en": "your (or your daughter's) wedding is planned soon",
+      "label_hi": "जल्द ही आपकी (या आपकी बेटी की) शादी होने वाली है"
+    },
+    {
+      "id": "divorced_or_deserted",
+      "question_en": "Are you divorced, or deserted by your husband?",
+      "question_hi": "क्या आप तलाकशुदा हैं, या पति ने आपको छोड़ दिया है?",
+      "ask": false,
+      "genders": [
+        "female"
+      ],
+      "age_min": 18,
+      "label_en": "you are divorced or deserted by your husband",
+      "label_hi": "आप तलाकशुदा हैं या पति ने आपको छोड़ दिया है"
+    },
+    {
+      "id": "woman_in_distress",
+      "question_en": "Are you facing violence, or are you without shelter or support?",
+      "question_hi": "क्या आप हिंसा का सामना कर रही हैं, या आपके पास आश्रय या सहारा नहीं है?",
+      "genders": [
+        "female"
+      ],
+      "label_en": "you are facing violence, or are without shelter or support",
+      "label_hi": "आप हिंसा का सामना कर रही हैं, या आपके पास आश्रय या सहारा नहीं है"
+    },
+    {
+      "id": "science_degree",
+      "question_en": "Do you have a PhD, or a degree in science, engineering or medicine (such as M.Sc, B.Tech or MBBS)?",
+      "question_hi": "क्या आपके पास पीएचडी, या विज्ञान, इंजीनियरिंग या चिकित्सा की डिग्री (जैसे M.Sc, B.Tech या MBBS) है?",
+      "age_min": 20,
+      "label_en": "you have a PhD or a science, engineering or medical degree",
+      "label_hi": "आपके पास पीएचडी या विज्ञान, इंजीनियरिंग या चिकित्सा की डिग्री है"
+    },
+    {
+      "id": "never_married",
+      "question_en": "Are you unmarried (never married)?",
+      "question_hi": "क्या आप अविवाहित हैं (कभी शादी नहीं हुई)?",
+      "age_min": 18
+    },
+    {
+      "id": "family_loss",
+      "question_en": "Has your father or mother, or the main earning member of your family, died?",
+      "question_hi": "क्या आपके पिता या माता, या परिवार के मुख्य कमाने वाले सदस्य की मृत्यु हो गई है?",
+      "members": [
+        "breadwinner_died",
+        "lost_parent"
+      ]
+    },
+    {
+      "id": "breadwinner_died",
+      "question_en": "Has the main earning member of your family died?",
+      "question_hi": "क्या आपके परिवार के मुख्य कमाने वाले सदस्य की मृत्यु हो गई है?",
+      "label_en": "the main earning member of your family has died",
+      "label_hi": "परिवार के मुख्य कमाने वाले सदस्य की मृत्यु हो गई है"
+    },
+    {
+      "id": "lost_parent",
+      "question_en": "Have you lost your father, mother or both?",
+      "question_hi": "क्या आपके पिता, माता या दोनों का निधन हो चुका है?",
+      "label_en": "your father or mother has died",
+      "label_hi": "आपके पिता या माता का निधन हो चुका है"
+    },
+    {
+      "id": "work_type",
+      "question_en": "Do you work as a traditional artisan, a street vendor or a registered construction worker, or are you a member of a Self Help Group?",
+      "question_hi": "क्या आप पारंपरिक कारीगर, रेहड़ी-पटरी वाले (स्ट्रीट वेंडर) या पंजीकृत निर्माण श्रमिक हैं, या स्वयं सहायता समूह के सदस्य हैं?",
+      "members": [
+        "artisan",
+        "street_vendor",
+        "construction_worker",
+        "shg_member"
+      ]
+    },
+    {
+      "id": "artisan",
+      "question_en": "Are you a traditional artisan or craftsperson?",
+      "question_hi": "क्या आप पारंपरिक कारीगर हैं?",
+      "label_en": "you are a traditional artisan or craftsperson",
+      "label_hi": "आप पारंपरिक कारीगर हैं"
+    },
+    {
+      "id": "street_vendor",
+      "question_en": "Are you a street vendor?",
+      "question_hi": "क्या आप रेहड़ी-पटरी वाले (स्ट्रीट वेंडर) हैं?",
+      "label_en": "you are a street vendor",
+      "label_hi": "आप रेहड़ी-पटरी वाले (स्ट्रीट वेंडर) हैं"
+    },
+    {
+      "id": "construction_worker",
+      "question_en": "Are you a construction worker registered with the labour welfare board?",
+      "question_hi": "क्या आप श्रम कल्याण बोर्ड में पंजीकृत निर्माण श्रमिक हैं?",
+      "label_en": "you are a construction worker registered with the labour board",
+      "label_hi": "आप श्रम बोर्ड में पंजीकृत निर्माण श्रमिक हैं"
+    },
+    {
+      "id": "shg_member",
+      "question_en": "Are you a member of a Self Help Group?",
+      "question_hi": "क्या आप स्वयं सहायता समूह के सदस्य हैं?",
+      "label_en": "you are a member of a Self Help Group",
+      "label_hi": "आप स्वयं सहायता समूह के सदस्य हैं"
+    },
+    {
+      "id": "first_year_college",
+      "question_en": "Did you get admission this year to the first year of a degree or diploma course?",
+      "question_hi": "क्या आपने इस साल किसी डिग्री या डिप्लोमा कोर्स के पहले साल में दाख़िला लिया है?"
+    },
+    {
+      "id": "has_lpg_connection",
+      "question_en": "Does anyone in your household already have an LPG gas connection?",
+      "question_hi": "क्या आपके परिवार में किसी के नाम पहले से एलपीजी गैस कनेक्शन है?"
+    },
+    {
+      "id": "dnt_community",
+      "question_en": "Do you belong to a Denotified, Nomadic or Semi-Nomadic Tribe (DNT)?",
+      "question_hi": "क्या आप विमुक्त, घुमंतू या अर्ध-घुमंतू जनजाति (DNT) से हैं?"
+    },
+    {
+      "id": "parent_hazardous_work",
+      "question_en": "Does your father or mother work in manual scavenging, hazardous cleaning, tanning or flaying?",
+      "question_hi": "क्या आपके पिता या माता मैला ढोने, ख़तरनाक सफ़ाई, चमड़ा कमाने या खाल उतारने का काम करते हैं?"
+    }
+  ]
+}

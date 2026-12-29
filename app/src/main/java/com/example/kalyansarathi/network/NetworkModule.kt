@@ -1,59 +1,29 @@
+/** Shared OkHttp clients (normal and shorter selector timeouts) and the app-wide [AiClient] instance. */
 package com.example.kalyansarathi.network
 
-import okhttp3.OkHttpClient
-import okhttp3.logging.HttpLoggingInterceptor
-import retrofit2.Retrofit
-import retrofit2.converter.gson.GsonConverterFactory
+import com.example.kalyansarathi.BuildConfig
+import com.example.kalyansarathi.rag.SELECTOR_TIMEOUT_MS
 import java.util.concurrent.TimeUnit
+import okhttp3.OkHttpClient
 
+/** Builds the shared OkHttp client used for the AI calls. */
 object NetworkModule {
-    private const val BASE_URL = "https://generativelanguage.googleapis.com/"
-    // Note: In production, this should be stored securely (e.g., in BuildConfig or environment variables)
-    // For development purposes, you can set this in your local.properties file
-    private const val API_KEY = "AIzaSyCXB9nKAVYkXLdxOV-_9AFWoKeCQwc29X8"
+    private const val CONNECT_TIMEOUT_SECONDS = 15L
+    private const val READ_TIMEOUT_SECONDS = 45L
+    private const val CALL_TIMEOUT_SECONDS = 60L
 
-    private val loggingInterceptor = HttpLoggingInterceptor().apply {
-        level = HttpLoggingInterceptor.Level.BODY
-    }
-
+    // No logging interceptor on purpose: request headers/bodies would expose the API key and user questions.
     private val okHttpClient = OkHttpClient.Builder()
-        .addInterceptor(loggingInterceptor)
-        .connectTimeout(60, TimeUnit.SECONDS)  // Increased from 30 to 60 seconds
-        .readTimeout(120, TimeUnit.SECONDS)   // Increased from 30 to 120 seconds for long responses
-        .writeTimeout(60, TimeUnit.SECONDS)    // Increased from 30 to 60 seconds
-        .callTimeout(150, TimeUnit.SECONDS)   // Added overall call timeout
+        .connectTimeout(CONNECT_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+        .readTimeout(READ_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+        .callTimeout(CALL_TIMEOUT_SECONDS, TimeUnit.SECONDS)
         .build()
 
-    private val retrofit = Retrofit.Builder()
-        .baseUrl(BASE_URL)
-        .client(okHttpClient)
-        .addConverterFactory(GsonConverterFactory.create())
+    // The selector is optional (the app falls back without it), so it gives up sooner than the chat calls.
+    private val selectorHttpClient = okHttpClient.newBuilder()
+        .readTimeout(SELECTOR_TIMEOUT_MS, TimeUnit.MILLISECONDS)
+        .callTimeout(SELECTOR_TIMEOUT_MS, TimeUnit.MILLISECONDS)
         .build()
 
-    val geminiApiService: GeminiApiService = retrofit.create(GeminiApiService::class.java)
-    
-    // Test function to verify API connectivity
-    suspend fun testApiConnection(): Boolean {
-        return try {
-            val testRequest = GeminiRequest(
-                contents = listOf(
-                    RequestContent(
-                        parts = listOf(
-                            RequestPart(text = "Hello, this is a test message. Please respond with 'API connection successful'.")
-                        )
-                    )
-                )
-            )
-            
-            val response = geminiApiService.generateContent(API_KEY, testRequest)
-            response.isSuccessful && response.body() != null
-        } catch (e: Exception) {
-            println("=== API CONNECTION TEST FAILED ===")
-            println("Exception: ${e.message}")
-            println("=================================")
-            false
-        }
-    }
+    val ai: AiClient by lazy { AnthropicHttpClient(BuildConfig.ANTHROPIC_API_KEY, okHttpClient, selectorHttp = selectorHttpClient) }
 }
-
-

@@ -1,47 +1,38 @@
+/** Saved searches list. Public API: chatSessions (newest first), profiles (form answers per session), deleteChatSession(session). */
 package com.example.kalyansarathi.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.kalyansarathi.data.*
+import com.example.kalyansarathi.data.ChatSession
+import com.example.kalyansarathi.data.UserProfile
 import com.example.kalyansarathi.repository.KalyanSarathiRepository
-import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 class HistoryViewModel(
     private val repository: KalyanSarathiRepository
 ) : ViewModel() {
 
-    private val _currentLanguage = MutableStateFlow(Language.ENGLISH)
-    val currentLanguage: StateFlow<Language> = _currentLanguage.asStateFlow()
-
     val chatSessions: StateFlow<List<ChatSession>> = repository.getAllChatSessions()
-        .stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5000),
-            initialValue = emptyList()
-        )
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
-    fun toggleLanguage() {
-        _currentLanguage.value = if (_currentLanguage.value == Language.ENGLISH) {
-            Language.HINDI
-        } else {
-            Language.ENGLISH
+    /**
+     * The saved form answers of each search, keyed by [ChatSession.userProfileId], so rows can be told apart
+     * (occupation, age, ...). A session whose profile row is missing is simply absent.
+     */
+    val profiles: StateFlow<Map<Long, UserProfile>> = repository.getAllChatSessions()
+        .map { sessions ->
+            sessions.map { it.userProfileId }.distinct()
+                .mapNotNull { id -> repository.getUserProfileById(id)?.let { id to it } }
+                .toMap()
         }
-    }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyMap())
 
+    /** Deletes the saved search together with its profile row and chat messages. */
     fun deleteChatSession(session: ChatSession) {
-        viewModelScope.launch {
-            repository.deleteChatSession(session)
-            // Also delete associated messages
-            repository.deleteMessagesByUserProfile(session.userProfileId)
-        }
+        viewModelScope.launch { repository.deleteSessionWithData(session) }
     }
 }
-
-
-
-
-
-
-
-

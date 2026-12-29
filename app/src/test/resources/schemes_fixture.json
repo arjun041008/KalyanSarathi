@@ -1,0 +1,15 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-01-01T00:00:00Z",
+  "attribution": {"source_name": "Fixture", "source_site": "https://example.gov.in", "note": "fixture"},
+  "embedding": {"model": "gemini-embedding-001", "dim": 3, "count": 2},
+  "conditions": [{"id": "widow", "question_en": "Are you a widow?", "question_hi": "hi"}],
+  "schemes": [
+    {"id": "test-a", "name": "Test Scheme A (fixture, not a real scheme)", "level": "central",
+     "source_url": "https://example.gov.in/a", "fetched_at": "x", "last_verified": "x"},
+    {"id": "test-b", "name": "Test Scheme B (fixture, not a real scheme)", "level": "state", "state": "Delhi",
+     "benefits": [{"text": "Fictitious benefit", "quote": "q"}],
+     "source_url": "https://example.gov.in/b", "fetched_at": "x", "last_verified": "x",
+     "eligibility": {"states": ["Delhi"], "age_min": 18}}
+  ]
+}

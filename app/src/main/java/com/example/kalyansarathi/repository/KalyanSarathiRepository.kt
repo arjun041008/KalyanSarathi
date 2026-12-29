@@ -1,8 +1,10 @@
+/** Thin repository over the DAOs, used by the ViewModels. */
 package com.example.kalyansarathi.repository
 
 import com.example.kalyansarathi.data.*
 import kotlinx.coroutines.flow.Flow
 
+/** Single access point for saved profiles, chat messages and search sessions (thin wrapper over the DAOs). */
 class KalyanSarathiRepository(
     private val userProfileDao: UserProfileDao,
     private val chatMessageDao: ChatMessageDao,
@@ -17,29 +19,13 @@ class KalyanSarathiRepository(
         return userProfileDao.getUserProfileById(id)
     }
 
-    fun getAllUserProfiles(): Flow<List<UserProfile>> {
-        return userProfileDao.getAllUserProfiles()
-    }
-
     // Chat Message operations
-    suspend fun insertMessage(message: ChatMessage): Long {
-        return chatMessageDao.insertMessage(message)
-    }
-
     suspend fun insertChatMessage(message: ChatMessage): Long {
         return chatMessageDao.insertMessage(message)
     }
 
-    fun getMessagesByUserProfile(userProfileId: Long): Flow<List<ChatMessage>> {
-        return chatMessageDao.getMessagesByUserProfile(userProfileId)
-    }
-
     suspend fun getChatMessagesBySessionId(sessionId: Long): List<ChatMessage> {
         return chatMessageDao.getMessagesBySessionId(sessionId)
-    }
-
-    suspend fun deleteMessagesByUserProfile(userProfileId: Long) {
-        chatMessageDao.deleteMessagesByUserProfile(userProfileId)
     }
 
     // Chat Session operations
@@ -47,11 +33,28 @@ class KalyanSarathiRepository(
         return chatSessionDao.insertChatSession(session)
     }
 
+    suspend fun updateChatSession(session: ChatSession) = chatSessionDao.updateChatSession(session)
+
+    /** The saved search that already has exactly these answers, if any (see [findDuplicateSession]). */
+    suspend fun findSavedSearch(profile: UserProfile, conditionAnswers: String): ChatSession? {
+        val pairs = chatSessionDao.getAllChatSessionsOnce().mapNotNull { s ->
+            userProfileDao.getUserProfileById(s.userProfileId)?.let { s to it }
+        }
+        return findDuplicateSession(pairs, profile, conditionAnswers)
+    }
+
     fun getAllChatSessions(): Flow<List<ChatSession>> {
         return chatSessionDao.getAllChatSessions()
     }
 
-    suspend fun deleteChatSession(session: ChatSession) {
+    suspend fun getChatSessionById(id: Long): ChatSession? {
+        return chatSessionDao.getChatSessionById(id)
+    }
+
+    /** Removes everything stored for one search: messages, session and the profile row. */
+    suspend fun deleteSessionWithData(session: ChatSession) {
+        chatMessageDao.deleteMessagesByUserProfile(session.userProfileId)
         chatSessionDao.deleteChatSession(session)
+        userProfileDao.getUserProfileById(session.userProfileId)?.let { userProfileDao.deleteUserProfile(it) }
     }
 }

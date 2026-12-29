@@ -1,15 +1,30 @@
-*.iml
-.gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
-/build
-/captures
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+local.properties
+
+# Android and Gradle build output
+.gradle/
+.kotlin/
+/build/
+/app/build/
+# Android Studio puts signed builds here; they contain the API key
+/app/release/
+/captures/
 .externalNativeBuild
 .cxx
-local.properties
+*.iml
+
+# Android Studio
+**/.idea/caches/
+**/.idea/libraries/
+**/.idea/modules.xml
+**/.idea/modules/
+**/.idea/workspace.xml
+**/.idea/navEditor.xml
+**/.idea/assetWizardSettings.xml
+
+# Other
+.DS_Store
+__pycache__/
