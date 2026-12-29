@@ -52,7 +52,7 @@ The first build and the first test run download dependencies. If Gradle says the
 | `app/src/main/res/` | English and Hindi text, icons, settings |
 | `app/src/test/` | All tests |
 | `app/build.gradle.kts`, `gradle/` | Build settings and library versions |
-| `KalyanSarathi.jks` | Release keystore |
+| `KalyanSarathi.jks` | Old keystore, used up to version 1.1.0. Newer releases use a different key that is not in this repository |
 
 ## How it works
 
